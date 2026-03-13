@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Flappy Bird</title>
+    
+    
+ 
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #333;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        #gameContainer {
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        canvas {
+            background-color: #70c5ce;
+            display: block;
+            border: 2px solid #fff;
+        }
+
+        /* Interactive Instructions Box */
+        #instructions {
+            margin-top: 15px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px 25px;
+            border-radius: 12px;
+            width: 320px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            border: 2px solid #555;
+        }
+
+        #instructions:hover {
+            border-color: #ffeb3b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 235, 59, 0.3);
+        }
+
+        #instructions h3 {
+            margin: 0 0 10px 0;
+            color: #ffeb3b;
+            font-size: 18px;
+        }
+
+        #instructions p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        /* Interactive Button */
+        #startBtn {
+            background: linear-gradient(180deg, #ffeb3b, #fbc02d);
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 0 #f57f17;
+            transition: all 0.1s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #startBtn:hover {
+            background: linear-gradient(180deg, #fff176, #fbc02d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #f57f17;
+        }
+
+        #startBtn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #f57f17;
+        }
+
+        #startBtn:disabled {
+            background: #666;
+            box-shadow: none;
+            cursor: not-allowed;
+            color: #999;
+        }
+
+        kbd {
+            background-color: #eee;
+            border-radius: 3px;
+            border: 1px solid #b4b4b4;
+            box-shadow: 0 1px 1px rgba(0,0,0,.2), 0 2px 0 0 rgba(255,255,255,.7) inset;
+            color: #333;
+            display: inline-block;
+            font-size: .85em;
+            font-weight: 700;
+            line-height: 1;
+            padding: 2px 6px;
+            white-space: nowrap;
+        }
+
+        /* Score Display */
+        #scoreDisplay {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gameContainer">
+        <div id="scoreDisplay">0</div>
+        <canvas id="gameCanvas" width="320" height="480"></canvas>
+    </div>
+
+    <div id="instructions">
+        <h3>🎮 How to Play</h3>
+        <p>Press <kbd>SPACE</kbd> or <kbd>CLICK</kbd> to flap your wings.</p>
+        <p>Don't hit the pipes or the ground!</p> <br> 
+        <p>ENJOY MY GAME!!</p>
+        <p>GOODLUCK!!</p>
+        <button id="startBtn">▶ START GAME</button>
+    </div>
+
+    <script>
+        // --- GAME VARIABLES ---
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const startBtn = document.getElementById("startBtn");
+        const scoreDisplay = document.getElementById("scoreDisplay");
+
+        // Game State
+        let frames = 0;
+        let score = 0;
+        let gameState = "START"; // START, PLAYING, GAMEOVER
+
+        // Bird Object
+        const bird = {
+            x: 50,
+            y: 150,
+            w: 20,
+            h: 20,
+            radius: 10,
+            velocity: 0,
+            gravity: 0.25,
+            jump: 4.6,
+            
+            draw: function() {
+                ctx.fillStyle = "#ffeb3b";
+                ctx.beginPath();
+                ctx.arc(this.x + this.w/2, this.y + this.h/2, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#000";
+                ctx.stroke();
+                
+                // Eye
+                ctx.fillStyle = "#fff";
+                ctx.beginPath();
+                ctx.arc(this.x + this.w/2 + 5, this.y + this.h/2 - 5, 4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#000";
+                ctx.beginPath();
+                ctx.arc(this.x + this.w/2 + 7, this.y + this.h/2 - 5, 1, 0, Math.PI * 2);
+                ctx.fill();
+            },
+            
+            update: function() {
+                this.velocity += this.gravity;
+                this.y += this.velocity;
+
+                if (this.y + this.h >= canvas.height - 20) {
+                    this.y = canvas.height - 20 - this.h;
+                    gameOver();
+                }
+                
+                if (this.y < 0) {
+                    this.y = 0;
+                    this.velocity = 0;
+                }
+            },
+            
+            flap: function() {
+                this.velocity = -this.jump;
+            },
+
+            reset: function() {
+                this.y = 150;
+                this.velocity = 0;
+            }
+        };
+
+        // Pipes Array
+        const pipes = {
+            position: [],
+            w: 40,
+            h: 150,
+            gap: 100,
+            dx: 2,
+
+            draw: function() {
+                for(let i = 0; i < this.position.length; i++) {
+                    let p = this.position[i];
+                    let topY = p.y;
+                    let bottomY = p.y + this.h + this.gap;
+
+                    ctx.fillStyle = "#2e7d32";
+                    
+                    ctx.fillRect(p.x, 0, this.w, topY);
+                    ctx.strokeRect(p.x, 0, this.w, topY);
+                    
+                    ctx.fillRect(p.x, bottomY, this.w, canvas.height - bottomY - 20);
+                    ctx.strokeRect(p.x, bottomY, this.w, canvas.height - bottomY - 20);
+                }
+            },
+
+            update: function() {
+                if(frames % 120 === 0) {
+                    this.position.push({
+                        x: canvas.width,
+                        y: Math.random() * (canvas.height - this.gap - 100) + 20
+                    });
+                }
+
+                for(let i = 0; i < this.position.length; i++) {
+                    let p = this.position[i];
+                    p.x -= this.dx;
+
+                    if(bird.x + bird.w > p.x && bird.x < p.x + this.w) {
+                        if(bird.y < p.y || bird.y + bird.h > p.y + this.h + this.gap) {
+                            gameOver();
+                        }
+                    }
+
+                    if(p.x + this.w <= 0) {
+                        this.position.shift();
+                        score++;
+                        scoreDisplay.textContent = score;
+                    }
+                }
+            },
+
+            reset: function() {
+                this.position = [];
+            }
+        };
+
+        // Ground
+        const ground = {
+            h: 20,
+            draw: function() {
+                ctx.fillStyle = "#ded895";
+                ctx.fillRect(0, canvas.height - this.h, canvas.width, this.h);
+                ctx.strokeStyle = "#000";
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height - this.h);
+                ctx.lineTo(canvas.width, canvas.height - this.h);
+                ctx.stroke();
+            }
+        };
+
+        // --- GAME LOGIC ---
+
+        function drawMessage(msg, subMsg) {
+            ctx.fillStyle = "rgba(0,0,0,0.5)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = "#FFF";
+            ctx.font = "30px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText(msg, canvas.width/2, canvas.height/2 - 20);
+            
+            ctx.font = "16px Arial";
+            ctx.fillText(subMsg, canvas.width/2, canvas.height/2 + 20);
+        }
+
+        function gameOver() {
+            gameState = "GAMEOVER";
+            startBtn.textContent = "🔄 RESTART";
+        }
+
+        function resetGame() {
+            bird.reset();
+            pipes.reset();
+            score = 0;
+            frames = 0;
+            scoreDisplay.textContent = score;
+            gameState = "START";
+            startBtn.textContent = "▶ START GAME";
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            pipes.draw();
+            ground.draw();
+            bird.draw();
+
+            if (gameState === "START") {
+                drawMessage("FLAPPY BIRD", "Press SPACE to Start");
+            } 
+            else if (gameState === "PLAYING") {
+                bird.update();
+                pipes.update();
+                frames++;
+            } 
+            else if (gameState === "GAMEOVER") {
+                drawMessage("GAME OVER", "Press SPACE to Restart");
+            }
+
+            requestAnimationFrame(loop);
+        }
+
+        // --- INPUT HANDLING ---
+
+        function handleInput() {
+            switch (gameState) {
+                case "START":
+                    gameState = "PLAYING";
+                    bird.flap();
+                    break;
+                case "PLAYING":
+                    bird.flap();
+                    break;
+                case "GAMEOVER":
+                    resetGame();
+                    break;
+            }
+        }
+
+        // Keyboard (Spacebar)
+        window.addEventListener("keydown", function(e) {
+            if (e.code === "Space") {
+                e.preventDefault();
+                handleInput();
+            }
+        });
+
+        // Mouse/Touch Click
+        window.addEventListener("mousedown", function(e) {
+            handleInput();
+        });
+
+        // Button Click Listener
+        startBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            handleInput();
+        });
+
+        // Start the game loop
+        loop();
+
+    </script>
+    <br><br><br><br>
+     
+    <button> <a href="index.html" class="active">Home</a> </button>
+
+ 
+</body>
+</html>

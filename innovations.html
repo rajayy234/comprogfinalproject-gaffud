@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovations - The Tech Frontier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="innovations.html">Innovations</a>
+      <a href="gallery.html">Tech Gallery</a>
+      <a href="videos.html">Tech Videos</a>
+      <a href="techgame.html">Tech Game</a>
+  </nav>
+    <header>
+        <h1>The Digital Frontier</h1>
+        <p>Exploring the Breakthroughs Reshaping Our Tomorrow</p>
+        
+        <div class="button-group" style="margin-top: 20px;">
+            <a href="#tech-warning" class="interactive-btn" style="background: #ef4444; color: white; text-decoration: none; width: auto; padding: 10px 25px;">⚠ SYSTEM WARNING</a>
+        </div>
+    </header>
+
+    <section>
+        <div class="card stem-card">
+            <h2>Next-Gen Tech Pillars</h2>
+            <p style="text-align: center; color: #94a3b8; margin-bottom: 40px;">
+                Dive into the core technologies driving the fourth industrial revolution.
+            </p>
+            
+            <div class="image-gallery">
+                <div class="image-stage" style="margin-bottom: 40px;">
+                    <div class="img-glow"></div>
+                    <img src="bef702cd9f2461623b2da680e128b0ce.jpg" class="bio-img" alt="Artificial Intelligence">
+                    <div class="button-group">
+                        <input type="checkbox" id="inn-ai" class="toggle-input">
+                        <label for="inn-ai" class="interactive-btn">The Rise of Machine Minds</label>
+                        <div class="toggle-content">
+                            <p><strong>Artificial Intelligence</strong> isn't just about robots; it's about systems that predict, learn, and solve human-level problems in seconds. From curing diseases to creating art, AI is the new electricity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-stage" style="margin-bottom: 40px;">
+                    <div class="img-glow"></div>
+                    <img src="6885a3b2326e00d20f111787fb1c0ea8.jpg" class="bio-img" alt="Cloud Computing">
+                    <div class="button-group">
+                        <input type="checkbox" id="inn-cloud" class="toggle-input">
+                        <label for="inn-cloud" class="interactive-btn">Infinite Borderless Data</label>
+                        <div class="toggle-content">
+                            <p><strong>Cloud Computing</strong> has killed the limitation of hardware. We now live in an era where the world's most powerful supercomputers are accessible from your pocket, anywhere on the planet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-stage" style="margin-bottom: 40px;">
+                    <div class="img-glow"></div>
+                    <img src="98d549f3ff77bc01218df66bd3914eb1.jpg" class="bio-img" alt="Internet of Things">
+                    <div class="button-group">
+                        <input type="checkbox" id="inn-iot" class="toggle-input">
+                        <label for="inn-iot" class="interactive-btn">The Connected Universe</label>
+                        <div class="toggle-content">
+                            <p>The <strong>Internet of Things (IoT)</strong> is turning every object—from your watch to your city's power grid—into a living, breathing data source, making our world smarter and more responsive.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tech-warning" style="margin-top: 60px; border: 2px dashed #ef4444; background: rgba(239, 68, 68, 0.05); padding: 30px; border-radius: 20px;">
+                <h2 style="color: #ef4444; margin-top: 0;">CRITICAL SAFETY PROTOCOL</h2>
+                <p style="text-align: center; font-weight: bold; color: #f87171;">
+                    "Technology is a double-edged sword. Power without knowledge is a liability."
+                </p>
+                
+                <div class="button-group">
+                    <input type="checkbox" id="risk-1" class="toggle-input">
+                    <label for="risk-1" class="interactive-btn" style="border-color: #ef4444;">The Shadow of AI</label>
+                    <div class="toggle-content">
+                        <p>Without proper ethics and verification, AI can spread deepfakes and misinformation. Never trust a single source; always verify the data.</p>
+                    </div>
+
+                    <input type="checkbox" id="risk-2" class="toggle-input">
+                    <label for="risk-2" class="interactive-btn" style="border-color: #ef4444;">Cyber-Sovereignty</label>
+                    <div class="toggle-content">
+                        <p>In a connected world, your digital footprint is permanent. Lack of cybersecurity knowledge leads to identity theft and data breaches.</p>
+                    </div>
+
+                    <input type="checkbox" id="risk-3" class="toggle-input">
+                    <label for="risk-3" class="interactive-btn" style="border-color: #ef4444;">The Knowledge Gap</label>
+                    <div class="toggle-content">
+                        <p>Operating high-tech hardware or complex code without understanding the fundamentals can lead to system failures or physical electrical hazards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Created by: Gaffud, Antonette Jane Ramos | Grade 11 TVL ICT</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for the Warning Button
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

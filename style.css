@@ -1,0 +1,192 @@
+/* --- RESET & FOUNDATION --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    scroll-behavior: smooth; 
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; 
+}
+body {
+    background: #050510;
+    color: #e2e8f0;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+/* --- NAVIGATION --- */
+nav {
+    position: fixed; 
+    top: 0; 
+    width: 100%;
+    background: rgba(5, 5, 16, 0.9);
+    backdrop-filter: blur(15px);
+    padding: 15px 0; 
+    z-index: 1000;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+nav a { 
+    color: #94a3b8; 
+    text-decoration: none; 
+    margin: 0 15px; 
+    font-weight: 600; 
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+nav a.active, nav a:hover { 
+    color: #38bdf8;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* --- HEADER --- */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+}
+header h1 {
+    font-size: 4em;
+    margin-bottom: 20px;
+    background: linear-gradient(-45deg, #38bdf8, #c084fc, #38bdf8, #ffffff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradientFlow 6s ease infinite;
+}
+header p {
+    font-size: 1.2em;
+    color: #94a3b8;
+    max-width: 600px;
+}
+
+/* --- SECTION & CARDS --- */
+section { 
+    padding: 120px 10%; 
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.08);
+    width: 100%;
+    max-width: 1000px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.stem-card { border-top: 5px solid #38bdf8; }
+.humss-card { border-top: 5px solid #fbbf24; }
+h2 { 
+    font-size: 2.5em; 
+    margin-bottom: 15px; 
+    color: #fff; 
+    text-align: center;
+}
+
+/* --- IMAGE GRID --- */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+.image-stage {
+    position: relative;
+    width: 100%;
+    height: 300px; 
+    perspective: 1000px;
+    cursor: pointer;
+}
+.bio-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    position: relative;
+    z-index: 5;
+    transition: transform 0.6s, box-shadow 0.5s;
+    animation: floaty 5s ease-in-out infinite;
+}
+.image-stage:hover .bio-img {
+    transform: rotateY(15deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 30px 60px rgba(56, 189, 248, 0.4);
+}
+.img-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110%; height: 110%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    filter: blur(20px);
+    transition: 0.5s;
+}
+.image-stage:hover .img-glow {
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.6), transparent 70%);
+    width: 130%; height: 130%;
+}
+
+/* --- BUTTONS --- */
+.button-group { margin: 30px 0; }
+.toggle-input { display: none; }
+.interactive-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #cbd5e1;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.interactive-btn:hover { background: rgba(56, 189, 248, 0.15); border-color:#38bdf8; transform: translateY(-2px);}
+.toggle-input:checked + .interactive-btn { background: #38bdf8; color:#050510; box-shadow: 0 0 20px rgba(56,189,248,0.6);}
+.toggle-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(0,0,0,0.3);
+    border-radius: 0 0 12px 12px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+.toggle-input:checked + .interactive-btn + .toggle-content {
+    max-height: 400px;
+    opacity: 1;
+    padding: 20px;
+    border-left: 4px solid #38bdf8;
+}
+
+/* --- VIDEO --- */
+.video-container {
+    margin-top: 40px;
+    text-align: center;
+}
+.bio-video {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.extra-text {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: #cbd5e1;
+    text-align: center;
+}
